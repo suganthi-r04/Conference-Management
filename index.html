@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Conference Management 2025</title>
+  <style>
+    /* Your existing styles */
+    /* ... */
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: linear-gradient(135deg, #373d3d, #023d3d);
+  font-family: 'Segoe UI', sans-serif;
+  color: #f2f2f2;
+  overflow-x: hidden;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid #333;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #00ffff;
+  text-shadow: 0 0 10px #4bd2d688;
+}
+
+/* Navbar */
+.navbar .nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  list-style: none;
+  padding: 10px 0;
+}
+
+.nav-links a {
+  color:#00ffff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: 0.3s;
+  background-color: #1a1d29;
+}
+
+.nav-links a:hover {
+  background-color:#00ffff;
+  color: #0c0e16;
+  box-shadow: 0 0 10px #00ffff;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero .title {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.hero .subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  opacity: 0.85;
+}
+
+.btn-cta {
+  background: #00f7ff;
+  color: #111;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn-cta:hover {
+  background: #00d9e6;
+}
+
+/* Page visibility */
+.page {
+  display: none;
+}
+
+.page.visible {
+  display: block;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Schedule Filter */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filter-buttons button {
+  padding: 8px 16px;
+  background: #1f2233;
+  border: 1px solid #00f7ff;
+  color: #00f7ff;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-buttons button:hover {
+  background: #00f7ff;
+  color: #0c0e16;
+  box-shadow: 0 0 10px #00f7ff;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.session-card {
+  background: #1d2030;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00f7ff33;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #05484b33;
+  color: #a2c9ca;
+}
+
+/* Speaker Cards */
+.speakers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.speaker-card {
+  background: #1d2233;
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.speaker-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #9fdcdf88;
+}
+
+.speaker-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #2b3245;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Registration */
+.form-container {
+  background: #1e2233;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 0 10px #00f7ff33;
+}
+
+form label {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background: #6b759e;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+form button {
+  padding: 10px 20px;
+  border: none;
+  background: #00f7ff;
+  color: #111;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+form button:hover {
+  background: #00d9e6;
+}
+.form-step {
+  display: none;
+}
+
+.form-step.active {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.success-message {
+  text-align: center;
+  font-size: 1.2rem;
+  padding: 20px;
+  background: #1f2a40;
+  border-radius: 10px;
+  margin-top: 20px;
+  color: #00f7ff;
+  display: none;
+}
+
+
+.success-message.visible {
+  display: block;
+}
+#addAnotherBtn {
+  margin-top: 15px;
+  background-color: #00f7ff;
+  color: #111;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+#addAnotherBtn:hover {
+  background-color: #00d9e6;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#registeredList {
+  margin-top: 20px;
+  padding: 20px;
+  background: #1e2a38;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #00f7ff44;
+}
+ 
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-content">
+      <h1>🎤 Conference Management</h1>
+      <ul class="nav-links">
+        <li><a href="#home" onclick="showPage('home')">Home</a></li>
+        <li><a href="#schedule" onclick="showPage('schedule')">Schedule</a></li>
+        <li><a href="#speakers" onclick="showPage('speakers')">Speakers</a></li>
+        <li><a href="#register" onclick="showPage('register')">Register</a></li>
+        <li><a href="#registeredDetails" onclick="showPage('registeredDetails')">Registered Details</a></li>
+      </ul>
+      </div>
+    </nav>
+  </header>
+  <main>
+    
+    <!-- Home Page -->
+    <section class="page visible" id="home">
+      <div class="hero">
+        <h2 class="title">Elevate 2025: Indian Tech Leadership Conference</h2>
+        <p class="subtitle">Join industry pioneers and visionaries driving the future of technology.</p>
+        <a href="#register" class="btn-cta" onclick="showPage('register')">Register Now 🚀</a>
+      </div>
+    </section>
+
+    <!-- Schedule Page -->
+    <section class="page" id="schedule">
+      <h2>📅 Conference Schedule</h2>
+      <div class="filter-buttons">
+        <button onclick="filterSchedule('all')">All</button>
+        <button onclick="filterSchedule('tech')">Tech</button>
+        <button onclick="filterSchedule('business')">Business</button>
+        <button onclick="filterSchedule('design')">Design</button>
+      </div>
+      <div class="schedule-grid">
+        <div class="session-card business">
+          <h3>India’s Role in Global Innovation</h3>
+          <p><strong>Speaker:</strong> Sundar Pichai</p>
+          <p><strong>Time:</strong> Day 1, 2:00 PM</p>
+          <span class="badge business">Business</span>
+        </div>
+        <div class="session-card tech">
+          <h3>Digital India & Infrastructure</h3>
+          <p><strong>Speaker:</strong> Nandan Nilekani</p>
+          <p><strong>Time:</strong> Day 2, 11:00 AM</p>
+          <span class="badge tech">Tech</span>
+        </div>
+        <div class="session-card design">
+          <h3>Women in STEM Leadership</h3>
+          <p><strong>Speaker:</strong> Kiran Mazumdar-Shaw</p>
+          <p><strong>Time:</strong> Day 2, 3:00 PM</p>
+          <span class="badge design">Design</span>
+        </div>
+        <div class="session-card business">
+          <h3>India’s Economic Outlook 2030</h3>
+          <p><strong>Speaker:</strong> Raghuram Rajan</p>
+          <p><strong>Time:</strong> Day 1, 4:00 PM</p>
+          <span class="badge business">Business</span>
+        </div>
+        <div class="session-card tech">
+          <h3>Defense Technology and Women in STEM</h3>
+          <p><strong>Speaker:</strong> Dr. Tessy Thomas</p>
+          <p><strong>Time:</strong> Day 3, 10:00 AM</p>
+          <span class="badge tech">Tech</span>
+        </div>
+        <div class="session-card tech">
+          <h3>Tech Trends for the Next Billion Users</h3>
+          <p><strong>Speaker:</strong> Gaurav Chaudhary</p>
+          <p><strong>Time:</strong> Day 3, 2:30 PM</p>
+          <span class="badge tech">Tech</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speakers Page -->
+    <section class="page" id="speakers">
+      <h2>🎙️ Featured Speakers</h2>
+      <div class="speakers-grid">
+        <div class="speaker-card" onclick="showSpeaker('sundar')">
+          <img src="sundar.jpeg" alt="Sundar Pichai">
+          <h4>Sundar Pichai</h4>
+          <p>CEO, Alphabet</p>
+        </div>
+        <div class="speaker-card" onclick="showSpeaker('nandan')">
+          <img src="nandan.jpeg" alt="Nandan Nilekani">
+          <h4>Nandan Nilekani</h4>
+          <p>Co-founder, Infosys</p>
+        </div>
+        <div class="speaker-card" onclick="showSpeaker('kiran')">
+          <img src="kiran.jpeg" alt="Kiran Mazumdar-Shaw">
+          <h4>Kiran Mazumdar-Shaw</h4>
+          <p>Chairperson, Biocon</p>
+        </div>
+        <div class="speaker-card" onclick="showSpeaker('raghuram')">
+          <img src="Raghuram.jpeg" alt="Raghuram Rajan">
+          <h4>Raghuram Rajan</h4>
+          <p>Economist</p>
+        </div>
+        <div class="speaker-card" onclick="showSpeaker('tessy')">
+          <img src="tessy.jpeg" alt="Dr. Tessy Thomas">
+          <h4>Dr. Tessy Thomas</h4>
+          <p>DRDO Scientist</p>
+        </div>
+        <div class="speaker-card" onclick="showSpeaker('gaurav')">
+          <img src="gaurav.jpeg" alt="Gaurav Chaudhary">
+          <h4>Gaurav Chaudhary</h4>
+          <p>Tech YouTuber</p>
+        </div>
+      </div>
+      <div id="speakerModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal()">✖</span>
+          <h3 id="modalName"></h3>
+          <p id="modalRole"></p>
+          <p id="modalBio"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Register Page -->
+    <section class="page" id="register">
+      <div class="form-container">
+        <h2>🎫 Conference Registration</h2>
+        <form id="registrationForm">
+          <div class="form-step active">
+            <label>Full Name:</label>
+            <input type="text" id="fullName" required>
+            <label>Email:</label>
+            <input type="email" id="email" required>
+            <label>Phone Number:</label>
+            <input type="tel" id="phone" required>
+            <label>Organization:</label>
+            <input type="text" id="organization">
+            <label>Message or Expectations:</label>
+            <textarea id="message" rows="3" placeholder="Let us know what you're looking forward to..."></textarea>
+            <button type="button" class="next-btn">Next ➡️</button>
+          </div>
+          <div class="form-step">
+            <label>Select Track:</label>
+            <select id="track">
+              <option value="tech">Tech</option>
+              <option value="design">Design</option>
+              <option value="business">Business</option>
+            </select>
+            <label>Days Attending:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" value="day1"> Day 1</label>
+              <label><input type="checkbox" value="day2"> Day 2</label>
+              <label><input type="checkbox" value="day3"> Day 3</label>
+            </div>
+            <button type="button" class="prev-btn">⬅️ Back</button>
+            <button type="button" class="submit-btn">Submit ✅</button>
+          </div>
+        </form>
+        <div class="success-message" id="successMessage">
+          Registration successful! 🎉
+          <button id="addAnotherBtn">Add Another Registration</button>
+        </div>
+      </div>
+    </section>
+    <!-- Registered Details Page -->
+<section class="page" id="registeredDetails">
+  <div class="container">
+    <h2>📋 Registered Attendees</h2>
+    <div id="registeredList"></div>
+  </div>
+</section>
+
+
+  </main>
+
+ <script>
+  // Smooth transition for pages
+  function showPage(pageId) {
+    const allPages = document.querySelectorAll('.page');
+    allPages.forEach(page => {
+      page.classList.remove('visible');
+      setTimeout(() => page.style.display = 'none', 300);
+    });
+
+    const newPage = document.getElementById(pageId);
+    setTimeout(() => {
+      newPage.style.display = 'block';
+      setTimeout(() => newPage.classList.add('visible'), 10);
+    }, 300);
+  }
+
+  // Speaker Modal Data
+  const speakers = {
+    sundar: {
+      name: "Sundar Pichai",
+      role: "CEO, Alphabet",
+      bio: "Sundar Pichai leads Alphabet and Google, driving innovation in AI, cloud, and search."
+    },
+    nandan: {
+      name: "Nandan Nilekani",
+      role: "Co-founder, Infosys",
+      bio: "Nandan is the architect of Aadhaar and a leading voice in India's digital transformation."
+    },
+    kiran: {
+      name: "Kiran Mazumdar-Shaw",
+      role: "Chairperson, Biocon",
+      bio: "Pioneer in biotechnology, championing women's leadership in science and business."
+    },
+    raghuram: {
+      name: "Raghuram Rajan",
+      role: "Economist",
+      bio: "Former RBI Governor and global economist shaping policy for emerging economies."
+    },
+    tessy: {
+      name: "Dr. Tessy Thomas",
+      role: "DRDO Scientist",
+      bio: "India's Missile Woman, known for leading key defense technology projects."
+    },
+    gaurav: {
+      name: "Gaurav Chaudhary",
+      role: "Tech YouTuber",
+      bio: "Popularly known as Technical Guruji, simplifying technology for millions."
+    }
+  };
+
+  function showSpeaker(key) {
+    const speaker = speakers[key];
+    document.getElementById('modalName').innerText = speaker.name;
+    document.getElementById('modalRole').innerText = speaker.role;
+    document.getElementById('modalBio').innerText = speaker.bio;
+    document.getElementById('speakerModal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('speakerModal').classList.add('hidden');
+  }
+
+  // Schedule filtering
+  function filterSchedule(category) {
+    const sessions = document.querySelectorAll('.session-card');
+    sessions.forEach(session => {
+      session.style.display = (category === 'all' || session.classList.contains(category)) ? 'block' : 'none';
+    });
+  }
+
+  // Form steps
+  const formSteps = document.querySelectorAll('.form-step');
+  const nextBtn = document.querySelector('.next-btn');
+  const prevBtn = document.querySelector('.prev-btn');
+  const submitBtn = document.querySelector('.submit-btn');
+  const successMsg = document.querySelector('.success-message');
+  const registrationForm = document.getElementById('registrationForm');
+
+  let currentStep = 0;
+
+  function validateStep(step) {
+    const inputs = formSteps[step].querySelectorAll('input, select');
+    for (const input of inputs) {
+      if (input.hasAttribute('required') && !input.value.trim()) {
+        alert(`Please fill the "${input.previousElementSibling.innerText}" field.`);
+        return false;
+      }
+    }
+    return true;
+  }
+
+  nextBtn?.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      formSteps[currentStep].classList.remove('active');
+      currentStep++;
+      formSteps[currentStep].classList.add('active');
+    }
+  });
+
+  prevBtn?.addEventListener('click', () => {
+    formSteps[currentStep].classList.remove('active');
+    currentStep--;
+    formSteps[currentStep].classList.add('active');
+  });
+
+  submitBtn?.addEventListener('click', () => {
+    if (validateStep(currentStep)) {
+      processRegistration();
+    }
+  });
+
+  function processRegistration() {
+    const registrationData = {
+      name: document.getElementById('fullName').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+      organization: document.getElementById('organization').value,
+      message: document.getElementById('message').value,
+      track: document.getElementById('track').value,
+      days: Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+    };
+
+    console.log('Registration Data:', registrationData);
+    localStorage.setItem('conf-registration', JSON.stringify(registrationData));
+    registrations.push(registrationData);
+    showSuccessMessage();
+  }
+
+  function showSuccessMessage() {
+    registrationForm.style.display = 'none';
+    successMsg.innerHTML = `
+      🎉 Registration Complete! See you there!<br><br>
+      <button id="addAnotherBtn" style="
+        padding: 10px 20px;
+        background: #00f7ff;
+        color: #111;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+      ">Add Another Registration</button>
+    `;
+    successMsg.classList.remove('hidden');
+    successMsg.classList.add('visible');
+
+    document.getElementById('addAnotherBtn').addEventListener('click', () => {
+      resetForm();
+    });
+  }
+
+  function resetForm() {
+    registrationForm.reset();
+    formSteps[currentStep].classList.remove('active');
+    currentStep = 0;
+    formSteps[currentStep].classList.add('active');
+    successMsg.classList.remove('visible');
+    successMsg.classList.add('hidden');
+    registrationForm.style.display = 'block';
+  }
+
+  let registrations = [];
+
+  function updateRegisteredList() {
+    const listContainer = document.getElementById('registeredList');
+    if (registrations.length === 0) {
+      listContainer.innerHTML = "<p>No one has registered yet.</p>";
+      return;
+    }
+
+    listContainer.innerHTML = registrations.map((r, i) => `
+      <div style="margin-bottom: 15px; padding: 10px; background: #1d2233; border-radius: 10px;">
+        <strong>#${i + 1} ${r.name}</strong><br/>
+        📧 ${r.email} | 📱 ${r.phone}<br/>
+        🏢 ${r.organization || 'N/A'}<br/>
+        🎯 Track: ${r.track} | 🗓️ Days: ${r.days.join(', ')}
+      </div>
+    `).join('');
+  }
+
+  document.querySelector('a[href="#registeredDetails"]')?.addEventListener('click', updateRegisteredList);
+</script>
+
+    
+</body>
+</html>
